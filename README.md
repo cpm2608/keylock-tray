@@ -26,13 +26,13 @@ Descarga el paquete correspondiente desde la sección [Releases](https://github.
 ### Ubuntu 26.04 (y Debian/derivados)
 
 ```bash
-sudo apt install ./keylock-tray_1.1.3_all.deb
+sudo apt install ./keylock-tray_1.1.4_all.deb
 ```
 
 ### Fedora (GNOME y KDE Plasma)
 
 ```bash
-sudo dnf install ./keylock-tray-1.1.3-1.noarch.rpm
+sudo dnf install ./keylock-tray-1.1.4-1.noarch.rpm
 ```
 
 > **Nota para GNOME en Fedora:** si aún no tienes habilitados los iconos en la barra superior, instala la extensión `gnome-shell-extension-appindicator` (se incluye como recomendada en ambos paquetes) y actívala. En **Ubuntu 26.04** y **KDE Plasma** funciona directamente desde el primer momento.
