@@ -338,6 +338,13 @@ class StatusNotifierTray:
             pass
 
     def update(self, icon_name: str, tooltip_title: str, tooltip_body: str) -> None:
+        icon_changed = icon_name != self._icon_name
+        tooltip_changed = (
+            tooltip_title != self._tooltip_title or tooltip_body != self._tooltip_body
+        )
+        if not icon_changed and not tooltip_changed:
+            return
+
         self._icon_name = icon_name
         self._tooltip_title = tooltip_title
         self._tooltip_body = tooltip_body
@@ -346,27 +353,32 @@ class StatusNotifierTray:
         if self._bus is None:
             return
         try:
-            self._bus.emit_signal(
-                None,
-                SNI_ITEM_PATH,
-                "org.kde.StatusNotifierItem",
-                "NewIcon",
-                None,
-            )
-            self._bus.emit_signal(
-                None,
-                SNI_ITEM_PATH,
-                "org.kde.StatusNotifierItem",
-                "NewToolTip",
-                None,
-            )
-            self._bus.emit_signal(
-                None,
-                SNI_MENU_PATH,
-                "com.canonical.dbusmenu",
-                "LayoutUpdated",
-                GLib.Variant("(ui)", (self._revision, 0)),
-            )
+            if icon_changed:
+                self._bus.emit_signal(
+                    None,
+                    SNI_ITEM_PATH,
+                    "org.kde.StatusNotifierItem",
+                    "NewIcon",
+                    None,
+                )
+            if tooltip_changed:
+                self._bus.emit_signal(
+                    None,
+                    SNI_ITEM_PATH,
+                    "org.kde.StatusNotifierItem",
+                    "NewToolTip",
+                    None,
+                )
+            # Solo emitir LayoutUpdated cuando realmente cambia el estado para
+            # no cerrar el menú ni los submenús mientras el usuario navega.
+            if icon_changed:
+                self._bus.emit_signal(
+                    None,
+                    SNI_MENU_PATH,
+                    "com.canonical.dbusmenu",
+                    "LayoutUpdated",
+                    GLib.Variant("(ui)", (self._revision, 0)),
+                )
         except Exception:
             pass
 
@@ -537,12 +549,13 @@ class StatusNotifierTray:
             return
 
         if method_name == "AboutToShow":
-            invocation.return_value(GLib.Variant("(b)", (True,)))
+            # El layout completo ya se entrega en GetLayout; devolver False evita
+            # que libdbusmenu/AppIndicator reinicie o cierre el submenú al abrirlo.
+            invocation.return_value(GLib.Variant("(b)", (False,)))
             return
 
         if method_name == "AboutToShowGroup":
-            ids = params.unpack()[0]
-            invocation.return_value(GLib.Variant("(aiai)", (list(ids), [])))
+            invocation.return_value(GLib.Variant("(aiai)", ([], [])))
             return
 
         invocation.return_value(None)
