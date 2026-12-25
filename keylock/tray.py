@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import os
 import signal
+import subprocess
+import sys
 import threading
 import time
 import webbrowser
@@ -564,18 +566,41 @@ class KeyLockTrayApp:
                 self._upd_install_btn.hide()
             if self._upd_status_label is not None:
                 self._upd_status_label.set_markup(
-                    "<b>Actualización instalada.</b> Reinicia KeyLock para aplicar los cambios."
+                    "<b>Actualización instalada.</b> Reiniciando KeyLock…"
                 )
             send_notification(
                 "KeyLock actualizado",
-                "Reinicia la aplicación para usar la nueva versión.",
+                "Reiniciando la aplicación…",
                 icon="keylock",
             )
+            GLib.timeout_add(600, self._restart_app)
         else:
             if self._upd_status_label is not None:
                 self._upd_status_label.set_text(
                     res.get("error") or "No se pudo instalar la actualización."
                 )
+        return False
+
+    def _restart_app(self) -> bool:
+        if self._locked:
+            self.client.unlock()
+        self.tray.stop()
+        cmd = (
+            ["/usr/bin/keylock"]
+            if os.path.exists("/usr/bin/keylock")
+            else [sys.executable, "-m", "keylock.cli"]
+        )
+        try:
+            subprocess.Popen(
+                cmd,
+                start_new_session=True,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            pass
+        Gtk.main_quit()
         return False
 
     def quit(self) -> None:

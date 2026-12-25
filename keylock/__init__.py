@@ -1,6 +1,6 @@
 """KeyLock — Bloqueador completo de teclado con icono en la bandeja del sistema."""
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 __app_name__ = "KeyLock"
 __app_id__ = "io.github.cpm2608.keylock"
 
