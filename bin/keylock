@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Lanzador de KeyLock (bandeja del sistema y CLI)."""
+
+import sys
+
+sys.path.insert(0, "/usr/share/keylock")
+
+from keylock.cli import main
+
+raise SystemExit(main())

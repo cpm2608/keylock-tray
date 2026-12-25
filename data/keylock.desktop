@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=KeyLock
+GenericName=Bloqueador de teclado
+Comment=Bloquea el teclado por completo con un clic desde la bandeja del sistema
+Exec=/usr/bin/keylock
+Icon=keylock
+Terminal=false
+Categories=Utility;System;
+Keywords=keyboard;lock;baby;child;teclado;bloquear;niños;
+StartupNotify=false

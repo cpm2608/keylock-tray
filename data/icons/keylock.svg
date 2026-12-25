@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1e293b"/>
+  <!-- Teclado -->
+  <rect x="12" y="26" width="40" height="24" rx="4" fill="#f8fafc"/>
+  <rect x="16" y="30" width="5" height="4" rx="1" fill="#334155"/>
+  <rect x="23" y="30" width="5" height="4" rx="1" fill="#334155"/>
+  <rect x="30" y="30" width="5" height="4" rx="1" fill="#334155"/>
+  <rect x="37" y="30" width="5" height="4" rx="1" fill="#334155"/>
+  <rect x="44" y="30" width="4" height="4" rx="1" fill="#334155"/>
+  <rect x="16" y="36" width="5" height="4" rx="1" fill="#334155"/>
+  <rect x="23" y="36" width="5" height="4" rx="1" fill="#334155"/>
+  <rect x="30" y="36" width="5" height="4" rx="1" fill="#334155"/>
+  <rect x="37" y="36" width="11" height="4" rx="1" fill="#334155"/>
+  <rect x="20" y="42" width="24" height="4" rx="1" fill="#334155"/>
+  <!-- Candado azul -->
+  <path d="M25 22v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <rect x="22" y="18" width="20" height="14" rx="3" fill="#0ea5e9" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="32" cy="24" r="2" fill="#ffffff"/>
+  <rect x="31" y="25" width="2" height="4" rx="1" fill="#ffffff"/>
+</svg>

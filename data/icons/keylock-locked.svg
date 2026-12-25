@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Fondo rojo intenso para que sea obvio que el teclado está BLOQUEADO -->
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#dc2626"/>
+  <!-- Candado CERRADO grande y claro -->
+  <path d="M21 29v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <rect x="14" y="27" width="36" height="27" rx="5" fill="#ffffff"/>
+  <circle cx="32" cy="39" r="4.5" fill="#dc2626"/>
+  <rect x="29.5" y="41" width="5" height="7" rx="2" fill="#dc2626"/>
+</svg>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KeyLock
+Comment=Icono de bandeja para bloquear/desbloquear el teclado con un clic
+Exec=/usr/bin/keylock
+Icon=keylock
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-phase=2
+OnlyShowIn=GNOME;KDE;XFCE;Cinnamon;MATE;LXQt;

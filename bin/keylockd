@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Lanzador del servicio privilegiado keylockd."""
+
+import sys
+
+sys.path.insert(0, "/usr/share/keylock")
+
+from keylock.daemon import main
+
+raise SystemExit(main())
