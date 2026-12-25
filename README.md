@@ -14,6 +14,7 @@ Bloqueador completo de teclado para **Linux (Ubuntu 26.04 y Fedora)** con icono 
   - Temporizador automático (5, 15 o 30 minutos).
   - Ver teclados detectados.
   - Ventana de control flotante (también aparece automáticamente si el escritorio no tiene bandeja SNI activa).
+  - **Configuración…**: interruptor de **Actualización automática** y botón **Buscar actualizaciones** (con descarga e instalación directa del `.deb` o `.rpm` desde GitHub Releases).
   - Salir (desbloquea el teclado automáticamente antes de cerrar).
 - **Sin contraseñas en cada clic**: incluye un servicio systemd ligero y restringido (`keylock.service`) que escucha en `/run/keylock/control.sock` y solo acepta los comandos fijos `lock`, `unlock`, `toggle`, `status` y `list` de usuarios locales (`UID >= 1000`).
 - **Seguro por diseño**: si el servicio se detiene o la app se cierra, el kernel libera el bloqueo automáticamente.
@@ -25,13 +26,13 @@ Descarga el paquete correspondiente desde la sección [Releases](https://github.
 ### Ubuntu 26.04 (y Debian/derivados)
 
 ```bash
-sudo apt install ./keylock-tray_1.0.0_all.deb
+sudo apt install ./keylock-tray_1.1.0_all.deb
 ```
 
 ### Fedora (GNOME y KDE Plasma)
 
 ```bash
-sudo dnf install ./keylock-tray-1.0.0-1.noarch.rpm
+sudo dnf install ./keylock-tray-1.1.0-1.noarch.rpm
 ```
 
 > **Nota para GNOME en Fedora:** si aún no tienes habilitados los iconos en la barra superior, instala la extensión `gnome-shell-extension-appindicator` (se incluye como recomendada en ambos paquetes) y actívala. En **Ubuntu 26.04** y **KDE Plasma** funciona directamente desde el primer momento.

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="1.0.0"
+VERSION="1.1.0"
 PKG_NAME="keylock-tray"
 ARCH="all"
 STAGE_DIR="$(mktemp -d)"

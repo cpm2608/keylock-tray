@@ -1,5 +1,5 @@
 Name:           keylock-tray
-Version:        1.0.0
+Version:        1.1.0
 Release:        1%{?dist}
 Summary:        Bloqueador completo de teclado con icono en la bandeja del sistema
 License:        MIT
@@ -93,5 +93,8 @@ fi
 /usr/lib/systemd/system/keylock.service
 
 %changelog
+* Fri Dec 25 2026 cpm2608 <179247908+cpm2608@users.noreply.github.com> - 1.1.0-1
+- Nuevo menú de Configuración con "Actualización automática" y "Buscar actualizaciones" desde GitHub Releases.
+
 * Fri Dec 25 2026 cpm2608 <179247908+cpm2608@users.noreply.github.com> - 1.0.0-1
 - Primera versión estable con soporte para Ubuntu 26.04 y Fedora (GNOME y KDE).
