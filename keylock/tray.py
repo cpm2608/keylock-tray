@@ -16,7 +16,12 @@ from gi.repository import GLib, Gtk
 
 from . import ICON_DIR, __app_id__, __app_name__, __version__
 from .client import KeyLockClient
-from .config import load_config, save_config
+from .config import (
+    is_autostart_enabled,
+    load_config,
+    save_config,
+    set_autostart_enabled,
+)
 from .sni import StatusNotifierTray, send_notification
 from .updater import (
     RELEASES_PAGE_URL,
@@ -352,6 +357,32 @@ class KeyLockTrayApp:
         title_lbl.set_markup(f"<b>{__app_name__} v{__version__}</b>")
         title_lbl.set_halign(Gtk.Align.START)
         vbox.pack_start(title_lbl, False, False, 0)
+
+        # Opción: Iniciar al arrancar el sistema
+        start_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        start_lbl_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        start_title = Gtk.Label(label="Iniciar al arrancar el sistema")
+        start_title.set_halign(Gtk.Align.START)
+        start_desc = Gtk.Label(
+            label="Abrir el icono de KeyLock automáticamente al iniciar sesión."
+        )
+        start_desc.set_halign(Gtk.Align.START)
+        start_desc.set_line_wrap(True)
+        start_desc.get_style_context().add_class("dim-label")
+        start_lbl_box.pack_start(start_title, False, False, 0)
+        start_lbl_box.pack_start(start_desc, False, False, 0)
+
+        start_switch = Gtk.Switch()
+        start_switch.set_valign(Gtk.Align.CENTER)
+        start_switch.set_active(is_autostart_enabled())
+
+        def _on_start_toggled(sw: Gtk.Switch, _pspec) -> None:
+            set_autostart_enabled(bool(sw.get_active()))
+
+        start_switch.connect("notify::active", _on_start_toggled)
+        start_row.pack_start(start_lbl_box, True, True, 0)
+        start_row.pack_end(start_switch, False, False, 0)
+        vbox.pack_start(start_row, False, False, 0)
 
         # Opción: Actualización automática
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)

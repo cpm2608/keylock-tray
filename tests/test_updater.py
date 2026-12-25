@@ -4,7 +4,12 @@ import os
 import tempfile
 import unittest
 
-from keylock.config import load_config, save_config
+from keylock.config import (
+    is_autostart_enabled,
+    load_config,
+    save_config,
+    set_autostart_enabled,
+)
 from keylock.updater import find_matching_asset, is_newer_version, parse_version
 
 
@@ -40,6 +45,15 @@ class TestUpdater(unittest.TestCase):
             reloaded = load_config(cfg_path)
             self.assertTrue(reloaded["auto_update"])
             self.assertEqual(reloaded["last_notified_version"], "1.2.0")
+
+    def test_autostart_toggle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            desktop_path = os.path.join(tmp, "autostart", "keylock-autostart.desktop")
+            self.assertTrue(is_autostart_enabled(desktop_path))
+            self.assertTrue(set_autostart_enabled(False, desktop_path))
+            self.assertFalse(is_autostart_enabled(desktop_path))
+            self.assertTrue(set_autostart_enabled(True, desktop_path))
+            self.assertTrue(is_autostart_enabled(desktop_path))
 
 
 if __name__ == "__main__":

@@ -442,11 +442,21 @@ class StatusNotifierTray:
             props["children-display"] = GLib.Variant("s", "submenu")
         return props
 
-    def _build_node(self, item: dict) -> GLib.Variant:
+    def _build_node_tuple(self, item: dict, depth: int = -1) -> tuple:
         item_id = int(item["id"])
         props = self._build_item_props(item)
-        children = [self._build_node(ch) for ch in item.get("children", [])]
-        return GLib.Variant("(ia{sv}av)", (item_id, props, children))
+        if depth == 0:
+            children: list[GLib.Variant] = []
+        else:
+            next_depth = -1 if depth < 0 else depth - 1
+            children = [
+                GLib.Variant("(ia{sv}av)", self._build_node_tuple(ch, next_depth))
+                for ch in item.get("children", [])
+            ]
+        return (item_id, props, children)
+
+    def _build_node(self, item: dict, depth: int = -1) -> GLib.Variant:
+        return GLib.Variant("(ia{sv}av)", self._build_node_tuple(item, depth))
 
     def _find_item(self, items: list[dict], target_id: int) -> dict | None:
         for item in items:
@@ -470,24 +480,26 @@ class StatusNotifierTray:
         items = self._menu_items_provider()
 
         if method_name == "GetLayout":
-            parent_id, _depth, _prop_names = params.unpack()
+            parent_id, depth, _prop_names = params.unpack()
             if parent_id == 0:
-                root = GLib.Variant(
-                    "(ia{sv}av)",
-                    (
-                        0,
-                        {"children-display": GLib.Variant("s", "submenu")},
-                        [self._build_node(it) for it in items],
-                    ),
+                if depth == 0:
+                    children = []
+                else:
+                    next_depth = -1 if depth < 0 else depth - 1
+                    children = [self._build_node(it, next_depth) for it in items]
+                root_tuple = (
+                    0,
+                    {"children-display": GLib.Variant("s", "submenu")},
+                    children,
                 )
             else:
                 node = self._find_item(items, parent_id)
-                root = (
-                    self._build_node(node)
+                root_tuple = (
+                    self._build_node_tuple(node, depth)
                     if node is not None
-                    else GLib.Variant("(ia{sv}av)", (parent_id, {}, []))
+                    else (parent_id, {}, [])
                 )
-            invocation.return_value(GLib.Variant("(u(ia{sv}av))", (self._revision, root)))
+            invocation.return_value(GLib.Variant("(u(ia{sv}av))", (self._revision, root_tuple)))
             return
 
         if method_name == "GetGroupProperties":
