@@ -1,10 +1,12 @@
 # KeyLock (`keylock-tray`)
 
-Bloqueador completo de teclado para **Linux (Ubuntu 26.04 y Fedora)** con icono en la bandeja del sistema (**GNOME y KDE Plasma**), pensado para cuando tienes a tu hijo cerca y no quieres que toque ninguna tecla por accidente.
+Bloqueador completo de teclado para **Linux (Ubuntu 26.04 y Fedora)** y **Windows 11** con icono en la bandeja del sistema (**GNOME, KDE Plasma y Windows 11**), pensado para cuando tienes a tu hijo cerca y no quieres que toque ninguna tecla por accidente.
 
 ## Características
 
-- **Bloqueo total a nivel de kernel (`EVIOCGRAB`)**: funciona igual en **Wayland y X11**, bloqueando letras, números, `Super`, `Alt+Tab`, `Ctrl+Alt+Supr`, atajos y teclas multimedia.
+- **Bloqueo total del teclado**:
+  - **Linux (Wayland y X11):** a nivel de kernel con `EVIOCGRAB`.
+  - **Windows 11:** hook nativo de bajo nivel `WH_KEYBOARD_LL` (bloquea letras, números, tecla `Windows`, `Alt+Tab`, `Alt+F4` y atajos).
 - **El ratón/touchpad sigue funcionando**: puedes mover el cursor y hacer clic para desbloquear en cualquier momento.
 - **Un solo clic en la bandeja del sistema**:
   - 🟢 **Icono verde (candado abierto)** → teclado desbloqueado.
@@ -26,14 +28,21 @@ Descarga el paquete correspondiente desde la sección [Releases](https://github.
 ### Ubuntu 26.04 (y Debian/derivados)
 
 ```bash
-sudo apt install ./keylock-tray_1.1.4_all.deb
+sudo apt install ./keylock-tray_1.2.0_all.deb
 ```
 
 ### Fedora (GNOME y KDE Plasma)
 
 ```bash
-sudo dnf install ./keylock-tray-1.1.4-1.noarch.rpm
+sudo dnf install ./keylock-tray-1.2.0-1.noarch.rpm
 ```
+
+### Windows 11
+
+Descarga y ejecuta directamente **`KeyLock-Windows-x64.exe`** desde la sección [Releases](https://github.com/cpm2608/keylock-tray/releases) (no requiere instalar Python ni .NET; es un ejecutable autónomo de un solo archivo).
+
+- **Clic izquierdo** en el icono de la bandeja: bloquear / desbloquear teclado.
+- **Clic derecho**: estado, temporizador (5 / 15 / 30 min), ventana de control y **Configuración…** (**Iniciar al arrancar el sistema**, **Actualización automática**, **Buscar actualizaciones** con descarga, reemplazo, limpieza del temporal y reinicio automático).
 
 > **Nota para GNOME en Fedora:** si aún no tienes habilitados los iconos en la barra superior, instala la extensión `gnome-shell-extension-appindicator` (se incluye como recomendada en ambos paquetes) y actívala. En **Ubuntu 26.04** y **KDE Plasma** funciona directamente desde el primer momento.
 

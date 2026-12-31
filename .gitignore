@@ -5,3 +5,5 @@ dist/
 *.rpm
 *.egg-info/
 .pytest_cache/
+windows/**/bin/
+windows/**/obj/
