@@ -28,21 +28,21 @@ Descarga el paquete correspondiente desde la sección [Releases](https://github.
 ### Ubuntu 26.04 (y Debian/derivados)
 
 ```bash
-sudo apt install ./keylock-tray_1.2.0_all.deb
+sudo apt install ./keylock-tray_1.2.1_all.deb
 ```
 
 ### Fedora (GNOME y KDE Plasma)
 
 ```bash
-sudo dnf install ./keylock-tray-1.2.0-1.noarch.rpm
+sudo dnf install ./keylock-tray-1.2.1-1.noarch.rpm
 ```
 
 ### Windows 11
 
-Descarga y ejecuta directamente **`KeyLock-Windows-x64.exe`** desde la sección [Releases](https://github.com/cpm2608/keylock-tray/releases) (no requiere instalar Python ni .NET; es un ejecutable autónomo de un solo archivo).
+Descarga y ejecuta el instalador **`KeyLock-Setup-x64.exe`** desde la sección [Releases](https://github.com/cpm2608/keylock-tray/releases) (instalador completo con asistente en español, accesos directos, opción de inicio automático, entrada en *Aplicaciones instaladas* y desinstalador; no requiere instalar Python ni .NET).
 
 - **Clic izquierdo** en el icono de la bandeja: bloquear / desbloquear teclado.
-- **Clic derecho**: estado, temporizador (5 / 15 / 30 min), ventana de control y **Configuración…** (**Iniciar al arrancar el sistema**, **Actualización automática**, **Buscar actualizaciones** con descarga, reemplazo, limpieza del temporal y reinicio automático).
+- **Clic derecho**: estado, temporizador (5 / 15 / 30 min), ventana de control y **Configuración…** (**Iniciar al arrancar el sistema**, **Actualización automática**, **Buscar actualizaciones** con descarga, actualización silenciosa, limpieza del temporal y reinicio automático).
 
 > **Nota para GNOME en Fedora:** si aún no tienes habilitados los iconos en la barra superior, instala la extensión `gnome-shell-extension-appindicator` (se incluye como recomendada en ambos paquetes) y actívala. En **Ubuntu 26.04** y **KDE Plasma** funciona directamente desde el primer momento.
 

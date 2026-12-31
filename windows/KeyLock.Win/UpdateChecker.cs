@@ -21,7 +21,7 @@ public static class UpdateChecker
     public const string Repo = "cpm2608/keylock-tray";
     public const string LatestApiUrl = $"https://api.github.com/repos/{Repo}/releases/latest";
     public const string ReleasesPageUrl = $"https://github.com/{Repo}/releases/latest";
-    public const string CurrentVersion = "1.2.0";
+    public const string CurrentVersion = "1.2.1";
 
     private static readonly HttpClient Http = CreateClient();
 
@@ -58,16 +58,28 @@ public static class UpdateChecker
             string? assetName = null;
             if (root.TryGetProperty("assets", out var assetsEl) && assetsEl.ValueKind == JsonValueKind.Array)
             {
+                string? fallbackUrl = null;
+                string? fallbackName = null;
                 foreach (var asset in assetsEl.EnumerateArray())
                 {
                     var name = asset.TryGetProperty("name", out var nEl) ? (nEl.GetString() ?? "") : "";
                     var bUrl = asset.TryGetProperty("browser_download_url", out var dEl) ? dEl.GetString() : null;
-                    if (!string.IsNullOrEmpty(bUrl) && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                    if (string.IsNullOrEmpty(bUrl) || !name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    if (name.Contains("Setup", StringComparison.OrdinalIgnoreCase))
                     {
                         dlUrl = bUrl;
                         assetName = name;
                         break;
                     }
+                    fallbackUrl ??= bUrl;
+                    fallbackName ??= name;
+                }
+                if (dlUrl is null)
+                {
+                    dlUrl = fallbackUrl;
+                    assetName = fallbackName;
                 }
             }
 
@@ -109,21 +121,35 @@ public static class UpdateChecker
             var currentExe = Environment.ProcessPath ?? Application.ExecutablePath;
             var pid = Environment.ProcessId;
             var batPath = Path.Combine(tempDir, "apply-update.cmd");
+            bool isInstaller = assetName.Contains("Setup", StringComparison.OrdinalIgnoreCase);
 
-            // Espera a que KeyLock cierre, reemplaza el .exe, borra los temporales y lo relanza.
-            var script = $"""
-                @echo off
-                setlocal
-                :waitloop
-                tasklist /FI "PID eq {pid}" 2>NUL | find /I "{pid}" >NUL
-                if "%ERRORLEVEL%"=="0" (
-                    timeout /t 1 /nobreak >NUL
-                    goto waitloop
-                )
-                copy /Y "{tempExe}" "{currentExe}" >NUL
-                start "" "{currentExe}"
-                rmdir /S /Q "{tempDir}"
-                """;
+            // Espera a que KeyLock cierre, ejecuta el instalador silencioso (o reemplaza el .exe) y borra los temporales.
+            var script = isInstaller
+                ? $"""
+                  @echo off
+                  setlocal
+                  :waitloop
+                  tasklist /FI "PID eq {pid}" 2>NUL | find /I "{pid}" >NUL
+                  if "%ERRORLEVEL%"=="0" (
+                      timeout /t 1 /nobreak >NUL
+                      goto waitloop
+                  )
+                  "{tempExe}" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+                  rmdir /S /Q "{tempDir}"
+                  """
+                : $"""
+                  @echo off
+                  setlocal
+                  :waitloop
+                  tasklist /FI "PID eq {pid}" 2>NUL | find /I "{pid}" >NUL
+                  if "%ERRORLEVEL%"=="0" (
+                      timeout /t 1 /nobreak >NUL
+                      goto waitloop
+                  )
+                  copy /Y "{tempExe}" "{currentExe}" >NUL
+                  start "" "{currentExe}"
+                  rmdir /S /Q "{tempDir}"
+                  """;
 
             await File.WriteAllTextAsync(batPath, script).ConfigureAwait(false);
 

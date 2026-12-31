@@ -1,5 +1,5 @@
 Name:           keylock-tray
-Version:        1.2.0
+Version:        1.2.1
 Release:        1%{?dist}
 Summary:        Bloqueador completo de teclado con icono en la bandeja del sistema
 License:        MIT
@@ -93,6 +93,9 @@ fi
 /usr/lib/systemd/system/keylock.service
 
 %changelog
+* Wed Dec 30 2026 cpm2608 <179247908+cpm2608@users.noreply.github.com> - 1.2.1-1
+- Reemplaza el ejecutable portable de Windows 11 por un instalador nativo Inno Setup (KeyLock-Setup-x64.exe).
+
 * Wed Dec 30 2026 cpm2608 <179247908+cpm2608@users.noreply.github.com> - 1.2.0-1
 - Añade versión nativa para Windows 11 (KeyLock-Windows-x64.exe) compilada vía GitHub Actions.
 
